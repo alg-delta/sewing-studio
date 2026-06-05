@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Крок 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Крок 1: Оберіть що ви хочете</h1>
+
+        <form method="POST" action="{{ url_for('step1') }}">
+            <div class="options-grid">
+{% for b in bs %}
+                    <label class="option-card">
+                        <input type="radio" name="b" value="{{b.id}}" required>
+                        <div class="card-content">
+                            <img src="{{ url_for('static', filename=b.image) }}" alt="{{b.name}}" class="option-image">
+                            <h3>{{b.name}}</h3>
+                            <p>{{b.description}}</p>
+                        </div>
+                    </label>
+{% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary">Далі</button>
+        </form>
+        <a href="/" class="btn btn-secondary">На головну</a>
+    </div>
+</body>
+</html>

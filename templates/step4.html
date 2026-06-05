@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крок 4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Підсумок Вашого Замовлення</h1>
+
+        <div class="summary-details">
+
+
+            <h2>Напишіть детальніше про те, що саме треба поремонтувати</h2>
+            <div class="input-group">
+                    <label for="comment">Додаткова інформаціяя до замовлення:</label>
+                    <textarea id="comment" name="comment" rows="4" class="text-input">{{ comment }}</textarea>
+                </div>
+        </div>
+
+        <div class="summary-actions">
+
+                <a href="/thank_you" class="btn btn-secondary">Підтвердити Замовлення</a>
+
+            <a href="/step1" class="btn btn-secondary">Зробити Нове Замовлення</a>
+        </div>
+    </div>
+</body>
+</html>
